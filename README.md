@@ -2,6 +2,8 @@
 
 **第一张纸只出来一半，第二封信该不该继续？**
 
+**[在浏览器里模拟一次中断 →](https://shizhen-yi.github.io/shizhen-yi/receipts/)**　授权模拟设备 K1，选“模拟出纸中断”，再选“稍后再看”。看第二封信的发送次数有没有变。全程使用模拟数据。
+
 **[下载项目 ZIP](https://github.com/shizhen-yi/paper-receipts/archive/refs/heads/main.zip) · [互动演示源码](demo.html)**　下载后双击 `demo.html`，无需安装任何软件包。网页仓库中的源码预览不会执行脚本。页面使用内嵌记录，不会联网、读取文件或调用打印机。
 
 1. 试选同名的 K2。连接的是 K1，授权被拒，两封信的发送次数均为 0。
