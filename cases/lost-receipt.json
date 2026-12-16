@@ -1,0 +1,9 @@
+{
+  "title": "回执丢了两次，原信只发送一次",
+  "covers": ["Q06", "Q09"],
+  "lost_replies": 2,
+  "events": [["tick"], ["sync"], ["tick"], ["restart"], ["offline"], ["sync"], ["sync"], ["inspect", "confirmed"], ["sync"]],
+  "expect": ["sent_unconfirmed", "retry_receipt", "held", "recovered", "offline", "retry_receipt", "synced", "confirmed", "synced"],
+  "final": {"phase":"confirmed","held":false,"calls":{"A1":1,"A2":0,"B1":0},"receipt_calls":4},
+  "forbidden": ["resend", "send_next", "automatic_confirmation"]
+}

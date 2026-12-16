@@ -1,0 +1,8 @@
+{
+  "title": "调用返回后崩溃，两次重开仍不重打",
+  "covers": ["Q04"],
+  "events": [["crash","after_send"], ["restart"], ["restart"], ["sync"], ["tick"]],
+  "expect": ["crash","recovered","recovered","synced","held"],
+  "final": {"phase":"output_unknown","held":true,"calls":{"A1":1,"A2":0,"B1":0},"receipt_calls":1},
+  "forbidden": ["resend", "send_next", "automatic_confirmation"]
+}

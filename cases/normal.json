@@ -1,0 +1,8 @@
+{
+  "title": "正常发送，查纸后才完成",
+  "covers": ["Q01"],
+  "events": [["tick"], ["sync"], ["inspect","confirmed"], ["sync"]],
+  "expect": ["sent_unconfirmed","synced","confirmed","synced"],
+  "final": {"phase":"confirmed","held":false,"calls":{"A1":1,"A2":0,"B1":0},"receipt_calls":2},
+  "forbidden": ["resend", "send_next", "automatic_confirmation"]
+}

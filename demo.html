@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>纸上见 · 两封信的查纸实验</title>
+<style>
+:root{color-scheme:light;--bg:#f7f4eb;--ink:#203c35;--dim:#506760;--red:#a23827;--mint:#dfefe3;--line:#d6dcd0;--paper:#fffef9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1120px,92%);margin:0 auto;padding-bottom:32px}
+header,.spread,.number,.status,.stats,.nav,.brand,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:23px 0 21px;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:23px;letter-spacing:2px;gap:10px}
+small,.kicker,.sub,.notes{color:var(--dim);font-size:14px}
+.kicker{font:600 12px/1.7 ui-monospace,monospace;letter-spacing:1.4px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--mint);border-radius:20px;font-size:13px;font-weight:600;padding:5px 13px}
+.badge:before{content:"";width:7px;height:7px;background:#367a59;border-radius:100%}
+.intro{margin:24px 0 22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4.4vw,44px);line-height:1.35;font-weight:650;letter-spacing:-1px}
+h2{font-size:clamp(22px,2.5vw,29px);line-height:1.4;margin:7px 0 9px;outline:none}
+h3{font-size:17px}
+.sub{margin-top:5px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:stretch}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 28px;box-shadow:0 6px 15px #2d3c2505;min-width:0}
+.flow{display:flex;flex-direction:column}
+.story{flex:1}
+.story p{color:var(--dim);min-height:78px}
+button{background:transparent;font:inherit;font-size:15px;color:var(--ink);padding:11px 13px;cursor:pointer;border-radius:11px;border:1px solid #c6d3c9;font-weight:550;line-height:1.45;min-height:44px}
+button:hover:not(:disabled){background:var(--mint)}
+button:focus-visible{outline:3px solid #c96430;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:21px 0}
+#actions button:first-child{background:var(--ink);color:white;border-color:var(--ink)}
+#actions button:first-child:hover{background:#31574c}
+#actions button:first-child:last-child,#actions button:first-child:nth-last-child(odd){grid-column:1/-1}
+.nav{padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap;gap:2px}
+.nav button{font-size:14px;padding:6px 5px;border:0;color:var(--dim)}
+.panel{background:#e6ede3;border-color:#d3dfd4;display:flex;flex-direction:column}
+.status{align-items:center;padding:0 0 15px}
+.status svg{width:117px;height:98px;flex-shrink:0}
+#gate{font-size:21px;font-weight:650}
+.warn{color:var(--red)}
+#devices{font-size:14px;color:var(--dim)}
+.letters{display:grid;gap:10px}
+.letter{background:#fffef9;border-radius:12px;padding:14px 17px}
+.number{gap:7px;flex-wrap:wrap}
+.number b{font-size:17px;display:inline-flex;align-items:center;gap:8px}
+.number i{font:700 16px/28px ui-monospace,monospace;font-style:normal;text-align:center;border:1px dashed #839d91;border-radius:4px;width:29px}
+.count{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;white-space:nowrap}
+.details{font-size:13px;margin-top:9px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap}
+.details span{white-space:nowrap}
+.details .lit{color:#17623e;font-weight:650}
+#old{font-size:13px;color:var(--dim);margin:11px 0 15px}
+.stats{flex-wrap:wrap;border-top:1px solid #c7d6c8;margin-top:auto;padding-top:14px;gap:10px}
+.stats div{font-size:13px;color:var(--dim)}
+.stats b{display:block;font:600 20px/1.4 ui-monospace,monospace;color:var(--ink)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:20px 4px 0}
+.notes strong{display:block;color:var(--ink);margin-bottom:3px}
+.foot{font-size:12px;color:var(--dim);padding:16px 0;margin-top:23px;border-top:1px solid var(--line)}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:13px}.card{padding:20px}.intro{margin:17px 0}.story p{min-height:0}.notes{grid-template-columns:1fr;gap:14px}.status svg{width:88px;height:74px}header{padding:16px 0}.brand{font-size:20px}.nav button{font-size:13px}#actions{margin:15px 0}.foot{flex-wrap:wrap}.number b{font-size:15px}}
+@media(max-width:375px){.card{padding:15px}.details{gap:7px}.letter{padding:12px}.badge{font-size:12px}.nav button{padding:5px 2px}button{font-size:14px;padding:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+ <svg viewBox="0 0 42 36" width="37" height="34" aria-hidden="true"><g fill="none" stroke="#a23827" stroke-width="2.4" stroke-linejoin="round"><rect x="2" y="5" width="37" height="26" rx="4"/><path d="m4 7 16 13L37 7M4 29l12-12m21 12L25 17"/></g></svg>
+ 纸上见</div>
+ <span class="badge">离线模拟 · 不会打印</span>
+</header>
+<div class="intro">
+ <h1>第一张纸没出完，下一封怎么办？</h1>
+ <p class="sub">用两封合成信试一试。选好设备后，可以中断发送、丢掉回执，或扮演收件人查纸。</p>
+</div>
+<noscript>请在本地允许 JavaScript 以浏览离线步骤。也可使用 README 中的终端演示。</noscript>
+<div class="grid">
+ <section class="card flow" aria-label="按步骤操作">
+  <div class="story">
+   <span class="kicker" id="step"></span>
+   <h2 id="heading" tabindex="-1"></h2>
+   <p id="hint"></p>
+   <div id="actions"></div>
+  </div>
+  <nav class="nav" aria-label="切换实验进度">
+   <button id="prev">← 上一步</button>
+   <button id="branch">重选场景</button>
+   <button id="reset">从头开始 ↺</button>
+  </nav>
+ </section>
+ <section class="card panel" aria-label="模拟信箱" aria-live="polite" aria-atomic="true">
+  <div class="status">
+   <div><h3 id="gate"></h3><div id="devices"></div></div>
+   <svg viewBox="0 0 146 118" aria-hidden="true">
+    <ellipse cx="73" cy="103" rx="60" ry="9" fill="#cddbcc"/>
+    <g stroke="#25463c" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M26 41 35 23h77l10 18" fill="#7eae9a"/>
+    <path d="M47 45V6l6 3 7-3 7 3 7-3 7 3 7-3 7 3 6-3v39z" fill="#fffef9"/>
+    <path d="M55 17h20m-20 6h34" stroke="#b6c7b8"/>
+    <rect x="18" y="35" width="111" height="59" rx="15" fill="#b6d6be"/>
+    <rect x="18" y="43" width="111" height="52" rx="13" fill="#f8f4e8"/>
+    <circle id="lamp" cx="113" cy="55" r="4" fill="#c65839"/>
+    <path d="M39 72h71" stroke-width="7" stroke-linecap="round"/>
+    <path d="M47 72h54l8 37H38z" fill="#fffef9"/>
+    <path d="m73 87-4-4c-6-5-11 3-6 7l10 9 10-9c5-4 0-12-6-7z" fill="#bf5344" stroke="none"/>
+    </g>
+   </svg>
+  </div>
+  <div class="letters" id="letters"></div>
+  <p id="old"></p>
+  <div class="stats">
+   <div>模拟时间<b id="clock"></b></div>
+   <div>回执调用<b id="calls"></b></div>
+   <div>待同步<b id="pending"></b></div>
+  </div>
+ </section>
+</div>
+<aside class="notes">
+ <div><strong>你看到的是模拟器运行记录</strong>每个选择都切换到 Python 实际算出的下一步。发送次数只统计模拟调用，纸面确认要由收件人选择。返回上一步只切换演示画面。</div>
+ <div><strong>没有信件正文，也不读取设备</strong>页面不联网、不持久保存选择。过期和收藏仅用标记演示。真实云端、蓝牙连接、实际出纸与后台恢复都未经本演示验证。</div>
+</aside>
+<footer class="foot"><span>PAPER RECEIPTS &nbsp; / &nbsp; 离线查纸实验</span><span id="coverage"></span></footer>
+</main>
+<script type="application/json" id="traces">{"steps":{"home":["先选对收信设备","两台模拟设备都叫「白桦」。当前连着 K1。绑定后默认暂停，启用只接收此后新建且到期的信。",[["授权 K1，接收新信","start"],["试选同名 K2","wrong"],["暂不授权","paused"]]],"wrong":["同名设备，编号不符","选择了 K2，实际连接 K1。拒绝授权，也不会改选另一台。",[]],"paused":["保持暂停","没有主动授权，旧信留在信箱。模拟器没有下载任何内容。",[]],"start":["A 和 B 刚刚到达","旧信不参加自动发送。A 比 B 早一秒到达，选一次正常发送，或给这段流程加一个故障。",[["正常发送 A","ok"],["模拟出纸中断","partial"],["模拟回执丢失","lost"],["模拟发送后崩溃","crash"],["模拟下载失败","delay"],["撤销授权","revoke"],["先撤回 A","cancel"],["查看保存期限","save"]]],"ok":["数据已发送，纸张待查","设备返回正常。寄件人尚未看到拆阅或纸面确认。这三个事实各自独立。",[["收件人拆阅","read"],["纸张完整，确认","confirm"],["尝试撤回 A","late_cancel"]]],"late_cancel":["领取后不能撤回","A 已被领取，系统拒绝撤回。下一封仍在等人核对。",[["纸张完整，确认","confirm"]]],"read":["只点亮拆阅","收件人打开了信，纸面结果依旧待查。先看看打印机旁边的纸张。",[["纸张完整，确认","confirm"],["没出纸或不完整","check"]]],"partial":["A 的结果未知，B 暂停","模拟发送中断，可能没有出纸，也可能只出了一半。不会自动重试。等走纸停止后再作决定。",[["稍后再看","wait"],["没出纸或不完整","check"],["纸张完整，确认","confirm"],["让时间过去 91 天","aged"]]],"wait":["再轮询一次，B 仍是 0","还没有查纸。暂停不会因等待而解除，A 保持一次发送。",[["没出纸或不完整","check"],["纸张完整，确认","confirm"]]],"crash":["执行者重开，保留未知","在发送调用返回后、写入结果前中断。用同一账本重建执行者，恢复不会再发 A。",[["再次尝试下一封","wait"],["没出纸或不完整","check"],["纸张完整，确认","confirm"]]],"check":["已检查，未确认完整","这次选择不会点亮确认标记，也不会重印 A。先同步查纸结论，才能继续。",[["同步结论","release"]]],"confirm":["收件人确认了纸张","本地已记录完整。查纸结论还在队列里，寄件人要等回执同步后才能看到确认标记。",[["同步结论","release"]]],"release":["A 已处理，B 可继续","现在可以处理下一封。回执同步本身不会发纸。看看 A 的计数有没有变。",[["处理下一封 B","next"]]],"next":["B 也要等人查纸","B 已发一次。核对 B 后才能释放它的输出锁。",[["B 完整，确认并同步","finish"]]],"finish":["本次核查完成","输出锁已释放。即使纸张已确认，没打开过信也不会显示已拆阅。",[]],"lost":["回执答复丢了","A 已发一次。模拟信箱已收回执，但执行者没收到答复。现在让打印机离线，再补一次回执。",[["离线补回执","sync"]]],"sync":["回执补齐，A 仍只发一次","打印机仍离线。传输结果同步不需要设备在线，也不能代替查纸。",[["恢复在线，查纸完整","confirm"]]],"delay":["下载失败，等待 30 秒","还没有领取 A。退避期间不重复下载，也不越过 A 处理 B。",[["过 29 秒再试","early"]]],"early":["还差 1 秒","A 的下载次数保持 1，两个发送计数都为 0。",[["再过 1 秒","retry"]]],"retry":["时间到了，只重试下载","第二次下载成功，A 首次进入发送。待收件人核查后继续。",[["纸张完整，确认","confirm"]]],"revoke":["设备已撤销","模拟撤销发生在领取前，两封均未下载。撤销不能收回已经发给设备的数据。",[["再用原绑定尝试","retired"]]],"retired":["旧绑定被拒绝","即使还是原设备，撤销也优先于找回绑定结果。",[]],"cancel":["A 已撤回","发信人在领取前撤回了 A。A 永远不再下载，B 可以继续。",[["处理 B","next"]]],"save":["只收藏 B","寿命从投递时间算起。这里仅用标记模拟内容是否保留，没有任何信件正文。",[["过 91 天，执行清理","expired"]]],"expired":["未收藏内容已过期","仅 B 的保留标记仍在。重投同一编号 A 仍只返回原记录，不能重新生成内容。",[]],"aged":["内容过期，锁仍保留","查纸状态与内容分开。A 的内容标记已清除，不能靠过期解除未决状态。",[["核对为不完整并同步","closed"]]],"closed":["过期信不再下发","只提交查纸结论。B 也已过期，两个编号都不会触发新发送。",[]]},"nodes":{"home":0,"home/start":1,"home/start/ok":2,"home/start/ok/read":3,"home/start/ok/read/confirm":4,"home/start/ok/read/confirm/release":5,"home/start/ok/read/confirm/release/next":6,"home/start/ok/read/confirm/release/next/finish":7,"home/start/ok/read/check":8,"home/start/ok/read/check/release":9,"home/start/ok/read/check/release/next":10,"home/start/ok/read/check/release/next/finish":11,"home/start/ok/confirm":12,"home/start/ok/confirm/release":13,"home/start/ok/confirm/release/next":14,"home/start/ok/confirm/release/next/finish":15,"home/start/ok/late_cancel":2,"home/start/ok/late_cancel/confirm":12,"home/start/ok/late_cancel/confirm/release":13,"home/start/ok/late_cancel/confirm/release/next":14,"home/start/ok/late_cancel/confirm/release/next/finish":15,"home/start/partial":16,"home/start/partial/wait":16,"home/start/partial/wait/check":17,"home/start/partial/wait/check/release":18,"home/start/partial/wait/check/release/next":19,"home/start/partial/wait/check/release/next/finish":20,"home/start/partial/wait/confirm":12,"home/start/partial/wait/confirm/release":13,"home/start/partial/wait/confirm/release/next":14,"home/start/partial/wait/confirm/release/next/finish":15,"home/start/partial/check":17,"home/start/partial/check/release":18,"home/start/partial/check/release/next":19,"home/start/partial/check/release/next/finish":20,"home/start/partial/confirm":12,"home/start/partial/confirm/release":13,"home/start/partial/confirm/release/next":14,"home/start/partial/confirm/release/next/finish":15,"home/start/partial/aged":21,"home/start/partial/aged/closed":22,"home/start/lost":23,"home/start/lost/sync":24,"home/start/lost/sync/confirm":25,"home/start/lost/sync/confirm/release":26,"home/start/lost/sync/confirm/release/next":27,"home/start/lost/sync/confirm/release/next/finish":28,"home/start/crash":16,"home/start/crash/wait":16,"home/start/crash/wait/check":17,"home/start/crash/wait/check/release":18,"home/start/crash/wait/check/release/next":19,"home/start/crash/wait/check/release/next/finish":20,"home/start/crash/wait/confirm":12,"home/start/crash/wait/confirm/release":13,"home/start/crash/wait/confirm/release/next":14,"home/start/crash/wait/confirm/release/next/finish":15,"home/start/crash/check":17,"home/start/crash/check/release":18,"home/start/crash/check/release/next":19,"home/start/crash/check/release/next/finish":20,"home/start/crash/confirm":12,"home/start/crash/confirm/release":13,"home/start/crash/confirm/release/next":14,"home/start/crash/confirm/release/next/finish":15,"home/start/delay":29,"home/start/delay/early":30,"home/start/delay/early/retry":31,"home/start/delay/early/retry/confirm":32,"home/start/delay/early/retry/confirm/release":33,"home/start/delay/early/retry/confirm/release/next":34,"home/start/delay/early/retry/confirm/release/next/finish":35,"home/start/revoke":36,"home/start/revoke/retired":36,"home/start/cancel":37,"home/start/cancel/next":38,"home/start/cancel/next/finish":39,"home/start/save":1,"home/start/save/expired":40,"home/wrong":0,"home/paused":0},"frames":[{"rows":[{"name":"Old","phase":"paused","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"absent","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"absent","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0}],"elapsed":0,"enabled":false,"connected":"K1","target":"","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":true,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":true,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":true,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":true,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"output_unknown","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"output_unknown","opened":false,"retained":false,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0}],"elapsed":7862402,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"checked","opened":false,"retained":false,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0}],"elapsed":7862402,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":false,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":false,"revoked":false,"pending":0,"lock":"A","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":4},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":5},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"backoff","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"backoff","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":1},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":31,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":2},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":2},{"name":"B","phase":"held","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":1,"lock":"A","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":2},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":2},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":3},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":2},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":32,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":4},{"rows":[{"name":"Old","phase":"paused","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"paused","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"paused","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":false,"connected":"K1","target":"K1","online":true,"revoked":true,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"cancelled","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"cancelled","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"sent_unconfirmed","opened":false,"retained":true,"confirmed":false,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"B","receipts":1},{"rows":[{"name":"Old","phase":"excluded","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"cancelled","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"confirmed","opened":false,"retained":true,"confirmed":true,"sends":1,"downloads":1}],"elapsed":2,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":2},{"rows":[{"name":"Old","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"A","phase":"expired","opened":false,"retained":false,"confirmed":false,"sends":0,"downloads":0},{"name":"B","phase":"ready","opened":false,"retained":true,"confirmed":false,"sends":0,"downloads":0}],"elapsed":7862402,"enabled":true,"connected":"K1","target":"K1","online":true,"revoked":false,"pending":0,"lock":"","receipts":0}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {nodes,frames,steps}=JSON.parse($("traces").textContent);
+const labels={absent:"未到达",paused:"已暂停",held:"等上一张",ready:"可处理",excluded:"不自动发送",
+  output_unknown:"结果未知",sent_unconfirmed:"已发送，待查纸",checked:"已查，未确认完整",
+  confirmed:"收件人确认完整",cancelled:"已撤回",backoff:"等待重试",expired:"内容已过期"};
+let path="home";
+function add(parent,tag,text,style=""){
+  const e=document.createElement(tag);
+  e.className=style; e.textContent=text; parent.append(e);
+  return e;
+}
+function render(next,focus=true) {
+  path=next;
+  const trail=path.split("/");
+  const name=trail[trail.length-1], data=frames[nodes[path]];
+  const [title,description,choices]=steps[name];
+  $("step").textContent="实验步骤  /  "+String(trail.length).padStart(2,"0");
+  $("heading").textContent=title;
+  $("hint").textContent=description;
+  $("actions").replaceChildren();
+  for(const [label,dest] of choices){
+    add($("actions"),"button",label).onclick=()=>render(next+"/"+dest);
+  }
+  if(!choices.length) {
+    const again=trail.includes("start");
+    add($("actions"),"button",again?"换个场景试试":"回到授权选择").onclick=()=>render(again?"home/start":"home");
+  }
+  $("prev").disabled=trail.length===1;
+  $("branch").disabled=!trail.includes("start")||name==="start";
+  $("reset").disabled=trail.length===1;
+  const current=data.rows.find(row=>row.name===data.lock);
+  const checked=current&&["confirmed","checked"].includes(current.phase);
+  $("gate").textContent=checked?"等待同步 "+data.lock:data.lock?"等待核对 "+data.lock+(data.pending?" · 有待同步项":""):
+    data.revoked?"授权已撤销":data.enabled?"已授权新来信":"自动收信暂停";
+  $("gate").className=data.lock||data.revoked?"warn":"";
+  $("devices").textContent="白桦 · "+data.connected+"  /  "+(data.online?"在线":"离线")+"  ·  "+(data.target?"已选 "+data.target:"未指定");
+  $("lamp").setAttribute("fill",data.enabled&&data.online&&!data.lock?"#429067":"#c65839");
+  $("letters").replaceChildren();
+  for(const row of data.rows.slice(1)){
+    const card=add($("letters"),"div","","letter");
+    const line=add(card,"div","","number");
+    const b=add(line,"b","",row.phase==="output_unknown"?"warn":"");
+    add(b,"i",row.name);
+    add(b,"span",labels[row.phase]);
+    add(line,"span","发送 ×"+row.sends,"count");
+    const facts=add(card,"div","","details");
+    add(facts,"span","下载 "+row.downloads+" 次");
+    add(facts,"span",row.opened?"● 已拆阅":"○ 未拆阅",row.opened?"lit":"");
+    add(facts,"span",row.confirmed?"● 纸面已确认":"○ 纸面未确认",row.confirmed?"lit":"");
+    if(row.phase!=="absent"&&!row.retained)add(facts,"span","内容已清除");
+  }
+  const old=data.rows[0];
+  $("old").textContent="旧信  ·  "+labels[old.phase]+"  ·  下载 "+old.downloads+" 次  ·  发送 "+old.sends+" 次";
+  $("clock").textContent=data.elapsed>=86400?"+"+Math.floor(data.elapsed/86400)+" 天":"+"+data.elapsed+" s";
+  $("calls").textContent=data.receipts+" 次";
+  $("pending").textContent=data.pending+" 项";
+  $("coverage").textContent=Object.keys(steps).length+" 个节点 · "+frames.length+" 份状态快照";
+  if(focus)$("heading").focus();
+}
+$("prev").onclick=()=>render(path.slice(0,path.lastIndexOf("/")));
+$("branch").onclick=()=>render("home/start");
+$("reset").onclick=()=>render("home");
+render(path,false);
+</script>
+</body>
+</html>

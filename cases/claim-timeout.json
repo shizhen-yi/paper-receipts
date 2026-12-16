@@ -1,0 +1,10 @@
+{
+  "title": "领取答复丢失，只查原尝试",
+  "covers": ["Q03"],
+  "claim_fault": "after",
+  "lookup_failures": 1,
+  "events": [["tick"], ["lookup"], ["tick"], ["lookup"], ["sync"], ["tick"]],
+  "expect": ["claim_unknown","claim_unknown","held","output_unknown","synced","held"],
+  "final": {"phase":"output_unknown","held":true,"calls":{"A1":0,"A2":0,"B1":0},"receipt_calls":1},
+  "forbidden": ["resend", "send_next", "automatic_confirmation"]
+}

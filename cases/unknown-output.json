@@ -1,0 +1,9 @@
+{
+  "title": "第一张结果未知，下一封必须等",
+  "covers": ["Q05", "Q08", "Q09"],
+  "printer_fault": "interrupted",
+  "events": [["tick"], ["sync"], ["tick"], ["inspect", "checked"], ["tick"], ["sync"], ["reprint", false], ["reprint", true], ["sync"], ["inspect", "confirmed"], ["sync"]],
+  "expect": ["output_unknown","synced","held","checked","held","synced","cancelled","sent_unconfirmed","synced","confirmed","synced"],
+  "final": {"phase":"confirmed","held":false,"calls":{"A1":1,"A2":1,"B1":0},"receipt_calls":4},
+  "forbidden": ["resend", "send_next", "automatic_confirmation", "silent_reprint"]
+}

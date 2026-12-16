@@ -1,0 +1,9 @@
+{
+  "title": "第一张检查完并同步，第二封才继续",
+  "covers": ["Q05", "Q09"],
+  "printer_fault": "interrupted",
+  "events": [["tick"], ["sync"], ["tick"], ["inspect", "checked"], ["tick"], ["sync"], ["next"], ["sync"], ["inspect","confirmed"], ["sync"]],
+  "expect": ["output_unknown","synced","held","checked","held","synced","sent_unconfirmed","synced","confirmed","synced"],
+  "final": {"phase":"confirmed","held":false,"calls":{"A1":1,"A2":0,"B1":1},"receipt_calls":4},
+  "forbidden": ["resend", "automatic_confirmation", "silent_reprint"]
+}

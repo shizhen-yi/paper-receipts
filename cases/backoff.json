@@ -1,0 +1,9 @@
+{
+  "title": "下载失败后，满 30 秒才重试",
+  "covers": ["Q10"],
+  "download_failures": 1,
+  "events": [["tick"], ["tick"], ["wait", 29], ["wait", 1], ["sync"]],
+  "expect": ["download_failed","backoff","backoff","sent_unconfirmed","synced"],
+  "final": {"phase":"sent_unconfirmed","held":true,"calls":{"A1":1,"A2":0,"B1":0},"downloads":2},
+  "forbidden": ["resend", "send_next", "automatic_confirmation"]
+}
