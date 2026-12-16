@@ -1,5 +1,7 @@
 # 纸上见 · Paper Receipts
 
+[English guide](README.en.md) · [Try the English simulator](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html)
+
 **第一张纸只出来一半，第二封信该不该继续？**
 
 **[在浏览器里模拟一次中断 →](https://shizhen-yi.github.io/shizhen-yi/receipts/)**　授权模拟设备 K1，选“模拟出纸中断”，再选“稍后再看”。看第二封信的发送次数有没有变。全程使用模拟数据。
