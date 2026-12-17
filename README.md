@@ -13,6 +13,8 @@
 3. 选“没出纸或不完整”，同步结论后处理 B。A 的发送计数仍是 1，纸面确认标记保持空白。
 4. 选“重选场景”，再试“模拟回执丢失”。打印机离线时也能补回执。选择“查看保存期限”可观察 91 天后的保留标记。
 
+在[英文模拟器](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html)里，授权 K1 后展开 **More paths**，再选 **Simulate a lost receipt**。补发回执时，看看信有没有重发。
+
 每种选择沿着预计算分支前进。每条路径由 [Python 实验代码](paper_receipts/lab.py) 和 [生成器](checks/build_demo.py) 从空账本重放。返回上一步仅浏览其他情况，无法逆转真实发送。想现场执行 Python，可用下面的命令。
 
 ## 终端互动

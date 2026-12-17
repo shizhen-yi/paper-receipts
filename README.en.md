@@ -8,7 +8,7 @@ A printer stops halfway through letter A. Should the next person’s letter star
 
 1. Choose **Authorize K1 and receive new letters**. The other simulated device has the same name but a different ID.
 2. Select **Simulate a printing interruption**, then **Check later**. A shows one send attempt and B stays at zero. Waiting cannot prove what happened to the paper.
-3. Try the lost receipt scenario. Watch the receipt counter and the send counter separately. Retrying a receipt does not resend the letter.
+3. Select **Start over**, authorize K1 again and open **More paths**. Choose **Simulate a lost receipt**. Watch the receipt counter change while the send count stays the same.
 
 The browser replays precomputed paths. No live printer, service or account is involved. A counter records calls to the simulated device. The recipient still needs to check the paper.
 
