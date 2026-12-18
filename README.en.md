@@ -1,8 +1,16 @@
 # Paper Receipts
 
-**[Try the English simulator](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html)** · [简体中文](README.md) · [Python source](paper_receipts/)
+[简体中文](README.md)
 
-A printer stops halfway through letter A. Should the next person’s letter start printing? Two fictional letters illustrate the difference between a send attempt, a receipt and a page that someone actually checked.
+**Half of letter A came out. Should the printer start B?**
+
+Choose **Check later** after an interruption. Watch the two send counters. Then lose a receipt and retry it. Which number changes when the printer is offline?
+
+**[Open the simulator and choose “K1 · Print cut short” →](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html)**
+
+[![After Check later, A has one send attempt with an unknown result. B has zero attempts. Neither page has been confirmed.](docs/ledger-en.png)](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html)
+
+The two shortcuts replay cases with simulated device K1 already selected. You can also start from the device choice below them. No actual mail or printer is involved.
 
 ## Try an interruption
 

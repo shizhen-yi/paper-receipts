@@ -1,10 +1,18 @@
 # 纸上见 · Paper Receipts
 
-[English guide](README.en.md) · [Try the English simulator](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html)
+[English guide](README.en.md)
 
-**第一张纸只出来一半，第二封信该不该继续？**
+**第一封只印出半张纸。第二封要继续发吗？**
 
-**[在浏览器里模拟一次中断 →](https://shizhen-yi.github.io/shizhen-yi/receipts/)**　授权模拟设备 K1，选“模拟出纸中断”，再选“稍后再看”。看第二封信的发送次数有没有变。全程使用模拟数据。
+在模拟信箱里，A 已发送一次，纸面还没人确认。选“稍后再看”，观察 B 的发送次数。再试一次回执丢失，看看多出来的那次调用去了哪里。
+
+**[打开模拟器，选「K1 出纸中断」 →](https://shizhen-yi.github.io/shizhen-yi/receipts/)**
+
+[![选择稍后再看后的模拟记录。A 发送一次，结果未知。B 等待上一张，发送零次。两封均未确认纸面。](docs/ledger-zh.png)](https://shizhen-yi.github.io/shizhen-yi/receipts/)
+
+两条快捷入口会复现已经选好 K1 的场景。全程使用虚构信件，不连接打印机。也可以从头试试选错同名设备会怎样。
+
+## 走完整条流程
 
 **[下载项目 ZIP](https://github.com/shizhen-yi/paper-receipts/archive/refs/heads/main.zip) · [互动演示源码](demo.html)**　下载后双击 `demo.html`，无需安装任何软件包。网页仓库中的源码预览不会执行脚本。页面使用内嵌记录，不会联网、读取文件或调用打印机。
 

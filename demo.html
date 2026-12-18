@@ -63,6 +63,74 @@ button:disabled{opacity:.48;cursor:default}
 @media(max-width:780px){.grid{grid-template-columns:1fr;gap:13px}.card{padding:20px}.intro{margin:17px 0}.story p{min-height:0}.notes{grid-template-columns:1fr;gap:14px}.status svg{width:88px;height:74px}header{padding:16px 0}.brand{font-size:20px}.nav button{font-size:13px}#actions{margin:15px 0}.foot{flex-wrap:wrap}.number b{font-size:15px}}
 @media(max-width:375px){.card{padding:15px}.details{gap:7px}.letter{padding:12px}.badge{font-size:12px}.nav button{padding:5px 2px}button{font-size:14px;padding:9px}}
 </style>
+<style>
+/* A pair of paper slips tied directly to the displayed simulation. */
+body {background:#e8e9e5;color:#232629;font-family:system-ui,"PingFang SC",sans-serif}
+main {max-width:1130px}
+header {padding:14px 0;border-bottom:1px solid #8d9392}
+.brand,.kicker,.tape,.quick button {font-family:Menlo,"PingFang SC",monospace}
+.brand {font-size:19px;letter-spacing:.035em}
+.intro {display:flex;align-items:center;justify-content:space-between;gap:16px;
+ margin:22px 0;padding:0;border:0}
+.intro h1 {font:650 clamp(26px,3vw,39px)/1.22 Georgia,"Songti SC",serif;letter-spacing:-.025em}
+.intro p {color:#495456;max-width:36em;line-height:1.5}
+.quick {display:flex;gap:7px;flex:none;flex-wrap:wrap}
+.quick button {font-size:13px;color:#83203c;border:1px solid #a1475f;padding:9px 14px;
+ background:#fffaf7;border-radius:2px;min-height:44px}
+.quick button:hover,.quick button[aria-pressed="true"] {background:#97244a;color:#fff}
+.grid {grid-template-rows:auto 1fr;gap:16px;align-items:stretch}
+.flow {grid-area:1/1/3/2}
+.tape {grid-area:1/2/2/3;min-width:0;background:#283333;border-radius:4px;
+ color:#f6f5eb;padding:14px 17px 19px;box-shadow:0 3px 0 #182523}
+.tape-head {display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:6px}
+.tape-head span {color:#aaf0c8}
+.tape-pair {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;border-top:5px solid #091515}
+.slip {background:#fffdf3;padding:10px 13px 20px;position:relative;min-width:0;color:#26302f;
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%);font-size:14px;line-height:1.3}
+.slip::after {content:'';position:absolute;bottom:-1px;left:0;right:0;height:8px;
+ background:linear-gradient(45deg,#283333 6px,transparent 6px) 0 0/14px 14px,linear-gradient(-45deg,#283333 6px,transparent 6px) 0 0/14px 14px}
+.slip b {display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;
+ border-bottom:1px dashed #a19d91;margin-bottom:6px;font-size:15px}
+.slip i {color:#922746;font:700 23px/1.3 Georgia}
+.slip small {display:block;color:#4d5c5c;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+.slip.verified {background:#d8f7dd}
+.slip.uncertain {background:#ffe1d5}
+.card {box-shadow:0 2px 0 #24322d1c;border:1px solid #989f9e;border-radius:3px}
+.kicker {color:#812a46}
+#heading {letter-spacing:-.02em}
+#actions>button:first-child {background:#952349;border-color:#952349;color:white}
+#actions>button:first-child:hover {background:#731234}
+@media(max-width:900px){.intro{flex-direction:column;align-items:start;gap:10px}}
+@media(max-width:780px){
+ main{width:calc(100% - 24px)}
+ .grid {grid-template-rows:auto auto auto;grid-template-columns:100%;gap:12px}
+ .flow {grid-area:2/1/3/2}
+ .tape {grid-area:1/1/2/2;padding:8px 10px 9px}
+ .tape-pair {margin-top:5px;gap:7px}
+ .tape-head {font-size:12px}
+ .slip {padding:6px 8px 14px;font-size:13px}
+ .slip i {font-size:18px}
+ .slip b {font-size:13px;padding-bottom:3px;margin-bottom:4px}
+ .slip small {font-size:12px}
+ .intro {margin:14px 0}
+ .intro h1{font-size:24px}
+ .intro .sub{display:none}
+ .quick{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .quick button {font-size:12px;padding:6px 3px}
+ .card {padding:16px}
+ #heading {font-size:21px}
+ header {padding:10px 0}
+ .brand {font-size:16px;gap:6px}
+ header small,.badge {font-size:11px;padding:4px}
+ .story p {font-size:14px;line-height:1.55}
+ #actions {margin:14px 0}
+ #actions button {font-size:14px;padding:10px 7px}
+}
+@media(max-width:780px) and (min-height:600px){
+ .tape{position:sticky;top:0;z-index:3;align-self:start}
+ .grid button,.grid summary {scroll-margin-top:174px}
+}
+</style>
 </head>
 <body>
 <main>
@@ -73,11 +141,21 @@ button:disabled{opacity:.48;cursor:default}
  <span class="badge">离线模拟 · 不会打印</span>
 </header>
 <div class="intro">
- <h1>第一张纸没出完，下一封怎么办？</h1>
- <p class="sub">用两封合成信试一试。选好设备后，可以中断发送、丢掉回执，或扮演收件人查纸。</p>
+ <div>
+  <h1>第一封信只印出一半，还发第二封吗？</h1>
+  <p class="sub">从选择设备开始，或直接回到 K1 出故障的那一刻。看回执和发送次数怎么变。</p>
+ </div>
+ <div class="quick" role="group" aria-label="跳至 K1 模拟场景">
+  <button id="jumpPartial">K1 出纸中断</button>
+  <button id="jumpLost">K1 回执丢失</button>
+ </div>
 </div>
 <noscript>请在本地允许 JavaScript 以浏览离线步骤。也可使用 README 中的终端演示。</noscript>
 <div class="grid">
+ <div class="tape" aria-live="polite" aria-atomic="true">
+  <div class="tape-head"><b id="printer"></b><span id="receiptCount"></span></div>
+  <div class="tape-pair"><div id="paperA"></div><div id="paperB"></div></div>
+ </div>
  <section class="card flow" aria-label="按步骤操作">
   <div class="story">
    <span class="kicker" id="step"></span>
@@ -138,11 +216,31 @@ function add(parent,tag,text,style=""){
   e.className=style; e.textContent=text; parent.append(e);
   return e;
 }
+// Shortcuts replay the same authorized simulation branches as the step buttons.
+$("jumpPartial").onclick=()=>render("home/start/partial");
+$("jumpLost").onclick=()=>render("home/start/lost");
+function ledger(data){
+  $("printer").textContent="模拟设备 "+data.connected;
+  $("receiptCount").textContent="回执调用 ×"+data.receipts;
+  $("jumpPartial").setAttribute("aria-pressed",String(path.startsWith("home/start/partial")));
+  $("jumpLost").setAttribute("aria-pressed",String(path.startsWith("home/start/lost")));
+  for(const row of data.rows.slice(1)){
+    const slip=$("paper"+row.name);
+    slip.replaceChildren();
+    slip.className="slip"+(row.confirmed?" verified":row.phase==="output_unknown"?" uncertain":"");
+    const top=add(slip,"b","");
+    add(top,"i",row.name);
+    add(top,"span","发送 ×"+row.sends);
+    add(slip,"span",labels[row.phase]);
+    add(slip,"small",row.confirmed?"● 纸面已确认":"○ 纸面未确认");
+  }
+}
 function render(next,focus=true) {
   path=next;
   const trail=path.split("/");
   const name=trail[trail.length-1], data=frames[nodes[path]];
   const [title,description,choices]=steps[name];
+  ledger(data);
   $("step").textContent="实验步骤  /  "+String(trail.length).padStart(2,"0");
   $("heading").textContent=title;
   $("hint").textContent=description;
@@ -184,7 +282,10 @@ function render(next,focus=true) {
   $("calls").textContent=data.receipts+" 次";
   $("pending").textContent=data.pending+" 项";
   $("coverage").textContent=Object.keys(steps).length+" 个节点 · "+frames.length+" 份状态快照";
-  if(focus)$("heading").focus();
+  if(focus){
+    $("heading").focus({preventScroll:true});
+    document.querySelector(".grid").scrollIntoView({block:"start"});
+  }
 }
 $("prev").onclick=()=>render(path.slice(0,path.lastIndexOf("/")));
 $("branch").onclick=()=>render("home/start");
