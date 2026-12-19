@@ -1,12 +1,12 @@
 # 纸上见 · Paper Receipts
 
-[English guide](README.en.md)
+[English README](README.en.md)
 
 **第一封只印出半张纸。第二封要继续发吗？**
 
 在模拟信箱里，A 已发送一次，纸面还没人确认。选“稍后再看”，观察 B 的发送次数。再试一次回执丢失，看看多出来的那次调用去了哪里。
 
-**[打开模拟器，选「K1 出纸中断」 →](https://shizhen-yi.github.io/shizhen-yi/receipts/)**
+**[打开模拟器，选「K1 出纸中断」 →](https://shizhen-yi.github.io/shizhen-yi/receipts/)** · **[English simulator →](https://shizhen-yi.github.io/shizhen-yi/receipts/en.html)**
 
 [![选择稍后再看后的模拟记录。A 发送一次，结果未知。B 等待上一张，发送零次。两封均未确认纸面。](docs/ledger-zh.png)](https://shizhen-yi.github.io/shizhen-yi/receipts/)
 
