@@ -20,6 +20,18 @@ The two shortcuts replay cases with simulated device K1 already selected. You ca
 
 The browser replays precomputed paths. No live printer, service or account is involved. A counter records calls to the simulated device. The recipient still needs to check the paper.
 
+## Three receipt calls or four? One send either way
+
+Choose **K1 · Lost receipt**. Select **Backfill receipt offline**, confirm the paper, then **Sync the result**. Stop before processing B. The browser loses one reply and takes three calls to sync A’s paper check. The `lost-receipt` command loses two replies and takes four.
+
+Run this from the extracted project with Python 3.9+ and SQLite. It checks the embedded browser data against the model and compares both paths offline.
+
+```sh
+python3 -B -m checks.compare_receipts --lang en
+```
+
+The paper check itself is local. Continuing with B in the browser brings the mailbox counter to four, then five. A still has one send.
+
 ## Run the Python model
 
 Use Python 3.9+ with SQLite. From the repository root, try an interrupted print. Press **Enter** when asked to inspect the paper. The simulator stops with one attempt for A and zero for B.
