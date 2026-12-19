@@ -22,11 +22,24 @@ The browser replays precomputed paths. No live printer, service or account is in
 
 ## Run the Python model
 
-Use Python 3.9+ with SQLite. The original CLI and repository examples use Chinese. Run these from the project root.
+Use Python 3.9+ with SQLite. From the repository root, try an interrupted print. Press **Enter** when asked to inspect the paper. The simulator stops with one attempt for A and zero for B.
 
 ```sh
-python3 -B -m paper_receipts.demo two-letters --interactive
-python3 -B -m paper_receipts.demo lost-receipt
+python3 -B -m paper_receipts.demo unknown-output --interactive --lang en
+```
+
+Now try a lost receipt. The final summary should show **one send call and four receipt calls**. The last receipt records the paper check. To inspect the steps, run the second command. Only the `next` instructions are translated in JSON. Event IDs, phases and counters stay the same.
+
+```sh
+python3 -B -m paper_receipts.demo lost-receipt --lang en
+python3 -B -m paper_receipts.demo lost-receipt --json --lang en
+```
+
+The CLI defaults to Chinese. All seven scenarios support `--lang en`. For interactive choices, use `normal`, `two-letters`, `unknown-output` or `lost-receipt`. The simulator uses fictional data held in memory.
+
+### Verify the model
+
+```sh
 python3 -B -m unittest discover -s tests -v
 python3 -B -m checks.cold_restart
 python3 -B -m checks.build_demo

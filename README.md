@@ -64,6 +64,8 @@ python3 -B -m paper_receipts.demo unknown-output
 
 ## 七个可复现实验
 
+终端默认中文，七个场景都可追加 `--lang en` 切到英文。比如运行 `python3 -B -m paper_receipts.demo lost-receipt --lang en`，最后应看到发送 1 次、回执调用 4 次。最后一次回执记录了查纸结果。JSON 中只有 `next` 的提示文字切换语言，阶段、事件和计数保持不变。
+
 运行 `python3 -B -m paper_receipts.demo 场景名`。使用 `--json` 获取每步操作前后的状态、动作、模拟时间、待同步序列和计数。`--json` 和 `--interactive` 二选一。
 
 | 场景名 | 观察重点 | 可互动 |
