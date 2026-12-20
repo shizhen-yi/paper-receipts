@@ -1,5 +1,5 @@
 """The only path to simulated output is a fresh committed begin_send."""
-from .model import Blocked, Event, UNFINISHED
+from .model import Blocked, Event, StaleVersion, UNFINISHED
 from .fakes import Interrupted
 
 
@@ -9,6 +9,10 @@ class Crash(Exception):
 
 def _apply(store, item, kind, actor, value=""):
     return store.apply(item.attempt, Event(kind, actor, item.version, value))
+
+
+class _AckConflict(StaleVersion):
+    """A receipt returned after the local ledger had already advanced."""
 
 
 class Relay:
@@ -26,13 +30,24 @@ class Relay:
             self.mailbox.receipt(current, state)
         except TimeoutError:
             return "retry_receipt"
-        _apply(self.store, current, "ack", "relay", state)
+        try:
+            _apply(self.store, current, "ack", "relay", state)
+        except StaleVersion as error:
+            # Only this local compare-and-set can be retried by the next round.
+            raise _AckConflict(*error.args) from error
         return "synced"
 
     @staticmethod
     def round(relays):
         """Give each independent ledger one turn, even after a lost reply."""
-        return [relay.sync() for relay in relays]
+        results = []
+        for relay in relays:
+            try:
+                results.append(relay.sync())
+            except _AckConflict:
+                # Re-read pending work on the next turn. Never replay the old ack.
+                results.append("retry_receipt")
+        return results
 
 
 class Runner:

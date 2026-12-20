@@ -12,6 +12,21 @@ Choose **Check later** after an interruption. Watch the two send counters. Then 
 
 The two shortcuts replay cases with simulated device K1 already selected. You can also start from the device choice below them. No actual mail or printer is involved.
 
+## Two desks, one late reply
+
+**[Try the two-desk replay](https://shizhen-yi.github.io/shizhen-yi/receipts/race.html)** · [Offline page](race.html) · [Python experiment](checks/receipt_race.py)
+
+I found a case where checking a sheet at one desk held up a different printer’s receipt. In **Round 1**, switch from **Previous** to **Fixed**. Watch X go from zero receipt calls to one. B stays at zero sends because it shares A’s printer.
+
+A’s mailbox has accepted the send report. Before its reply arrives, the recipient records a paper check. The reply now refers to an older local record. The previous loop stopped there. The fix preserves both pending events and gives X its turn. Reopen the ledger, sync the paper check and then send B. A still has just one send.
+
+```sh
+python3 -B -m checks.receipt_race
+python3 -B -m checks.receipt_race --json
+```
+
+The first command replays both policies against temporary SQLite files and verifies the web trace. The JSON includes both paper decisions. The browser can save the steps you’ve reached. Only the local connections reopen. The simulated mailbox remains in memory.
+
 ## Try an interruption
 
 1. Choose **Authorize K1 and receive new letters**. The other simulated device has the same name but a different ID.

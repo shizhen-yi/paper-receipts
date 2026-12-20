@@ -14,6 +14,10 @@ class Blocked(Exception):
     """A rejected command. No permission to send has been issued."""
 
 
+class StaleVersion(Blocked):
+    """The snapshot changed before the local update committed."""
+
+
 class StorageError(Exception):
     """Durability is uncertain. Stop processing and preserve the store."""
 
@@ -88,7 +92,7 @@ def transition(snapshot: Attempt, event: Event) -> Step:
     s = snapshot
     s.validate()
     if type(event.version) is not int or s.version != event.version:
-        raise Blocked("stale_version")
+        raise StaleVersion("stale_version")
     kind, actor, value = event.kind, event.actor, event.value
 
     def change(phase, actions=(), **fields):

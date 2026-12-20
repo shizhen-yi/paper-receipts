@@ -12,6 +12,21 @@
 
 两条快捷入口会复现已经选好 K1 的场景。全程使用虚构信件，不连接打印机。也可以从头试试选错同名设备会怎样。
 
+## A 的回执晚了，独立工位 X 也得等吗？
+
+**[打开双工位实验](https://shizhen-yi.github.io/shizhen-yi/receipts/race.html?lang=zh)** · [离线页面](race.html) · [Python 对照代码](checks/receipt_race.py)
+
+在第 1 轮切换「修复前」和「修复后」。独立工位 X 的回执调用从 0 次变成 1 次。B 与 A 共用打印机，这时仍须等待，发送次数保持 0。
+
+信箱收下了 A 的发送结果，回复到达前，收件人在本地登记了查纸结论。旧回复不能清掉新记录。原先的循环遇到冲突就中止，连 X 的回执也没同步。现在 A 按顺序保留两条待办，X 在当轮就能同步。重开账本，补交发送结果，再同步查纸结论。此后才可单独发送 B，A 全程只发 1 次。
+
+```sh
+python3 -B -m checks.receipt_race
+python3 -B -m checks.receipt_race --json
+```
+
+第一条命令在临时 SQLite 文件中重跑两种处理方式，并校验网页回放数据。第二条输出完整和不完整两种查纸结论下的全部记录。网页可以保存截至当前步骤的 JSON。实验只重开本地连接，模拟信箱保留在内存中。
+
 ## 走完整条流程
 
 **[下载项目 ZIP](https://github.com/shizhen-yi/paper-receipts/archive/refs/heads/main.zip) · [互动演示源码](demo.html)**　下载后双击 `demo.html`，无需安装任何软件包。网页仓库中的源码预览不会执行脚本。页面使用内嵌记录，不会联网、读取文件或调用打印机。
@@ -107,4 +122,4 @@ python3 -B -m checks.build_demo
 - [执行与补回执](paper_receipts/runner.py) 中，`Relay` 没有打印机引用。[合成设备](paper_receipts/fakes.py) 在进入发送函数时就计数。
 - [测试矩阵](docs/tests.md) 将 Q01–Q14 映射到断言。[边界与故障处理](docs/limitations.md) 说明为何结果未知时应先停下来。
 
-候选版本 `0.2.0a1`。只用于合成事件与失效模式演示。请先阅读 [来源与许可状态](NOTICE.md)。
+候选版本 `0.2.0a2`。只用于合成事件与失效模式演示。请先阅读 [来源与许可状态](NOTICE.md)。

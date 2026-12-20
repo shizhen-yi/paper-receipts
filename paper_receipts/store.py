@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import sqlite3
 
-from .model import Attempt, Blocked, Event, Step, StorageError, check_id, transition
+from .model import Attempt, Blocked, Event, StaleVersion, Step, StorageError, check_id, transition
 
 _SCHEMA = """
 CREATE TABLE attempts(
@@ -189,5 +189,5 @@ class Store:
                     "UPDATE attempts SET id=?,message=?,version=?,held=?,body=?,digest=? "
                     "WHERE id=? AND version=?", _encode(step.after) + (attempt, before.version))
                 if changed.rowcount != 1:
-                    raise Blocked("stale_version")
+                    raise StaleVersion("stale_version")
             return step

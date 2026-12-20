@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Paper Receipts · Two desks, one late reply</title>
+<style>
+:root{--ink:#112f2e;--red:#a33528;--cream:#fff9ea;--yellow:#ffdc6e;--rule:#9caa9e;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--cream);background-color:#143e39;background-image:linear-gradient(90deg,#eaffdd08 1px,transparent 1px),linear-gradient(#eaffdd08 1px,transparent 1px);background-size:24px 24px;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94%,1032px);margin:auto;padding:18px 0 36px}
+button,a{font:inherit;cursor:pointer;color:inherit;text-underline-offset:4px}
+button{padding:9px 15px;color:inherit;background:none;border:1px solid #91b6ad;border-radius:3px;font-weight:600}
+button:hover,a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+button[aria-pressed=true],#next{color:var(--ink);background:var(--yellow);border-color:var(--yellow)}
+nav,footer,.row,.choices,.picker,.steps{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,footer,.row,.choices{justify-content:space-between}
+nav{padding-bottom:15px;border-bottom:1px solid #8cae9a}
+nav strong{font-size:18px;letter-spacing:-.03em}
+nav strong:before{content:"";display:inline-block;width:24px;height:19px;vertical-align:middle;margin-right:10px;background:repeating-linear-gradient(90deg,var(--yellow) 0 2px,transparent 2px 4px,var(--yellow) 4px 8px,transparent 8px 10px)}
+nav button{padding:6px 14px;font-size:14px}
+h1,h2,p,dl,dd{margin:0}
+h1{font:normal clamp(35px,5.6vw,64px)/1.08 Georgia,"Songti SC",serif;letter-spacing:-.035em;margin:27px 0 14px;text-wrap:balance}
+#intro{max-width:800px;color:#e1eee6;font-size:17px;text-wrap:pretty}
+.choices{margin:20px 0 24px;gap:15px 28px}
+.picker{gap:6px}
+small,.label,.serial,footer{font:13px/1.55 var(--mono)}
+.label{margin-right:7px;color:#d8e5d8}
+.paper{display:grid;grid-template-columns:1fr 1fr;gap:22px;color:var(--ink)}
+article{position:relative;background:var(--cream);padding:22px 26px 20px;box-shadow:0 6px 12px #0f211f45}
+article:after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:7px;background:linear-gradient(135deg,var(--cream) 50%,transparent 51%) 0 0/12px 8px repeat-x,linear-gradient(-135deg,var(--cream) 50%,transparent 51%) 0 0/12px 8px repeat-x}
+article+article{background:#ecf0d8;--cream:#ecf0d8}
+.serial{letter-spacing:.05em;font-weight:650}
+.stamp{color:var(--red);border:2px solid currentColor;text-transform:uppercase;padding:1px 7px;transform:rotate(-3deg);font:700 14px/1.5 var(--mono)}
+.stamp.done{color:#106047}
+h2{font-size:22px;letter-spacing:-.035em;margin:10px 0}
+dl{border-block:1px dashed var(--rule);padding:7px 0}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:2px 0}
+dd{font:bold 18px/1.5 var(--mono);text-align:right}
+article p{font:14px/1.55 var(--mono);margin-top:13px;min-height:44px}
+.steps{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.steps button{border:0;border-top:2px solid #7faba0;border-radius:0;text-align:left;font-size:15px;line-height:1.35;padding:10px 8px}
+.steps button[aria-pressed=true]{background:#0b2a2899;border-color:var(--yellow);color:var(--yellow)}
+.steps button span{display:block;font:12px/1.5 var(--mono);letter-spacing:.06em}
+.explain{margin:16px 0 22px;flex-wrap:nowrap;gap:20px}
+#note{max-width:680px;min-height:52px}
+#next{flex:none}
+footer{color:#d8e5d8;gap:10px 18px;border-top:1px solid #8cae9a;padding-top:16px}
+footer button{border:none;padding:6px 0;text-decoration:underline}
+#limit{max-width:460px}
+@media(max-width:800px){.choices{display:grid;gap:10px}.label{min-width:98px}.paper{gap:12px}article{padding:16px}.picker button{font-size:14px}.explain{flex-wrap:wrap;gap:10px}}
+@media(max-width:630px){
+ main{width:92%;padding:12px 0 26px}
+ h1{margin-top:18px;font-size:35px}
+ #intro{font-size:15px}
+ nav{padding-bottom:10px}
+ .choices{margin:14px 0 18px}
+ .picker{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:5px}
+ .picker button{padding:8px 3px}
+ .label{min-width:0;font-size:12px}
+ .paper{grid-template-columns:1fr;gap:18px}
+ article{padding:11px 14px}
+ .serial,.stamp{font-size:12px}
+ h2{font-size:18px;margin:5px 0}
+ dl{padding:4px 0}
+ dl div{font-size:14px;padding:0}
+ dd{font-size:16px}
+ article p{min-height:0;margin-top:6px;font-size:12px}
+ .steps{margin-top:24px}
+ .steps button{font-size:13px;padding:6px 3px}
+ .explain{margin-top:10px}
+ #note{font-size:15px}
+ #next{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>Paper Receipts</strong><button id="language" type="button"></button></nav>
+<h1 id="question"></h1>
+<p id="intro"></p>
+<div class="choices">
+  <div class="picker" role="group" aria-labelledby="policy">
+    <span id="policy" class="label"></span><button id="previous"></button><button id="isolated"></button>
+  </div>
+  <div class="picker" role="group" aria-labelledby="inspection">
+    <span id="inspection" class="label"></span><button id="checked"></button><button id="confirmed"></button>
+  </div>
+</div>
+<div class="paper" aria-live="polite">
+  <article>
+    <div class="row"><span class="serial" id="desk1"></span><span class="stamp" id="stampA"></span></div>
+    <h2 id="first"></h2>
+    <dl>
+      <div><dt id="labelA"></dt><dd id="a"></dd></div>
+      <div><dt id="labelCalls"></dt><dd id="calls"></dd></div>
+      <div><dt id="labelB"></dt><dd id="b"></dd></div>
+    </dl>
+    <p id="pending"></p>
+  </article>
+  <article>
+    <div class="row"><span class="serial" id="desk2"></span><span class="stamp" id="stampX"></span></div>
+    <h2 id="second"></h2>
+    <dl>
+      <div><dt id="labelX"></dt><dd id="x"></dd></div>
+      <div><dt id="labelReply"></dt><dd id="reply"></dd></div>
+      <div><dt id="labelPaper"></dt><dd id="paper"></dd></div>
+    </dl>
+    <p id="other"></p>
+  </article>
+</div>
+<div class="steps" role="group" id="steps">
+  <button data-step="0"></button><button data-step="1"></button><button data-step="2"></button><button data-step="3"></button>
+</div>
+<div class="row explain"><p id="note" aria-live="polite"></p><button id="next"></button></div>
+<footer><span id="limit"></span><button id="export"></button><a id="source" href="https://github.com/shizhen-yi/paper-receipts/blob/main/checks/receipt_race.py">Python ↗</a><a id="feedback" hidden></a></footer>
+</main>
+<script type="application/json" id="traces">{"isolated":{"checked":[{"step":1,"results":["retry_receipt","synced"],"pending":["output_unknown","checked"],"paper":"checked","accepted":["output_unknown"],"a_calls":1,"a_sends":1,"b_sends":0,"a_released":false,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":2,"results":["synced","idle"],"pending":["checked"],"paper":"checked","accepted":["output_unknown"],"a_calls":2,"a_sends":1,"b_sends":0,"a_released":false,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":3,"results":["synced","idle"],"pending":[],"paper":"checked","accepted":["output_unknown","checked"],"a_calls":3,"a_sends":1,"b_sends":0,"a_released":true,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":4,"results":["send_b"],"pending":[],"paper":"checked","accepted":["output_unknown","checked"],"a_calls":3,"a_sends":1,"b_sends":1,"a_released":true,"x_calls":1,"x_sends":1,"x_pending":[]}],"confirmed":[{"step":1,"results":["retry_receipt","synced"],"pending":["output_unknown","confirmed"],"paper":"confirmed","accepted":["output_unknown"],"a_calls":1,"a_sends":1,"b_sends":0,"a_released":false,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":2,"results":["synced","idle"],"pending":["confirmed"],"paper":"confirmed","accepted":["output_unknown"],"a_calls":2,"a_sends":1,"b_sends":0,"a_released":false,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":3,"results":["synced","idle"],"pending":[],"paper":"confirmed","accepted":["output_unknown","confirmed"],"a_calls":3,"a_sends":1,"b_sends":0,"a_released":true,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":4,"results":["send_b"],"pending":[],"paper":"confirmed","accepted":["output_unknown","confirmed"],"a_calls":3,"a_sends":1,"b_sends":1,"a_released":true,"x_calls":1,"x_sends":1,"x_pending":[]}]},"previous":{"checked":[{"step":1,"results":["stale_version","skipped"],"pending":["output_unknown","checked"],"paper":"checked","accepted":["output_unknown"],"a_calls":1,"a_sends":1,"b_sends":0,"a_released":false,"x_calls":0,"x_sends":1,"x_pending":["sent_unconfirmed"]},{"step":2,"results":["synced","synced"],"pending":["checked"],"paper":"checked","accepted":["output_unknown"],"a_calls":2,"a_sends":1,"b_sends":0,"a_released":false,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":3,"results":["synced","idle"],"pending":[],"paper":"checked","accepted":["output_unknown","checked"],"a_calls":3,"a_sends":1,"b_sends":0,"a_released":true,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":4,"results":["send_b"],"pending":[],"paper":"checked","accepted":["output_unknown","checked"],"a_calls":3,"a_sends":1,"b_sends":1,"a_released":true,"x_calls":1,"x_sends":1,"x_pending":[]}],"confirmed":[{"step":1,"results":["stale_version","skipped"],"pending":["output_unknown","confirmed"],"paper":"confirmed","accepted":["output_unknown"],"a_calls":1,"a_sends":1,"b_sends":0,"a_released":false,"x_calls":0,"x_sends":1,"x_pending":["sent_unconfirmed"]},{"step":2,"results":["synced","synced"],"pending":["confirmed"],"paper":"confirmed","accepted":["output_unknown"],"a_calls":2,"a_sends":1,"b_sends":0,"a_released":false,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":3,"results":["synced","idle"],"pending":[],"paper":"confirmed","accepted":["output_unknown","confirmed"],"a_calls":3,"a_sends":1,"b_sends":0,"a_released":true,"x_calls":1,"x_sends":1,"x_pending":[]},{"step":4,"results":["send_b"],"pending":[],"paper":"confirmed","accepted":["output_unknown","confirmed"],"a_calls":3,"a_sends":1,"b_sends":1,"a_released":true,"x_calls":1,"x_sends":1,"x_pending":[]}]}}</script>
+<script>
+const el=id=>document.getElementById(id);
+const traces=JSON.parse(el('traces').textContent);
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+let policy='isolated',choice='checked',index=0;
+const tr=(en,cn)=>zh?cn:en;
+const set=(id,en,cn)=>{el(id).textContent=tr(en,cn)};
+const mark=(id,on)=>el(id).setAttribute('aria-pressed',String(on));
+function draw(){
+  const row=traces[policy][choice][index], sent=row.b_sends>0, caught=row.x_calls>0;
+  document.documentElement.lang=tr('en','zh-CN');
+  set('language','中文','English');
+  set('question','Should a late reply at A hold up X?','A 的回执晚了，X 也要等吗？');
+  set('intro','A lost its connection mid-print. You check the sheet while the mailbox is replying. B shares A’s printer. X uses a separate desk. Switch the code version and watch X’s receipt count.',
+    '打印 A 时连接中断。信箱还在回复，你已经查完了纸。B 与 A 共用一台打印机，X 在独立工位。切换代码版本，看看 X 的回执次数。');
+  set('policy','Code version','代码版本');
+  set('inspection','A’s sheet','A 的纸面');
+  set('previous','Previous','修复前');
+  set('isolated','Fixed','修复后');
+  set('checked','Incomplete','不完整');
+  set('confirmed','Complete','完整');
+  for(const key of ['previous','isolated','checked','confirmed'])mark(key,key===policy||key===choice);
+  set('desk1','DESK 01  /  A + B','工位 01  /  A + B');
+  set('desk2','DESK 02  /  X','工位 02  /  X');
+  set('first','One printer, two letters','两封信共用一台打印机');
+  set('second','Independent printer','独立打印机');
+  set('stampA',sent?'B sent':row.a_released?'B ready':'B held',sent?'B 已发送':row.a_released?'B 可发送':'B 等待');
+  set('stampX',caught?'Synced':'Skipped',caught?'已同步':'本轮跳过');
+  el('stampA').classList.toggle('done',row.a_released);
+  el('stampX').classList.toggle('done',caught);
+  set('labelA','A · sends','A 发送次数');
+  set('labelB','B · sends','B 发送次数');
+  set('labelCalls','A · receipt calls','A 回执调用');
+  set('labelX','X · sends','X 发送次数');
+  set('labelReply','X · receipt calls','X 回执调用');
+  set('labelPaper','X · paper check','X 查纸结果');
+  set('paper','Pending','待查');
+  for(const [id,key] of Object.entries({a:'a_sends',b:'b_sends',calls:'a_calls',x:'x_sends',reply:'x_calls'}))el(id).textContent=row[key];
+  const verdict=row.paper==='confirmed'?tr('complete','完整'):tr('incomplete','不完整');
+  const queue=row.pending.map(v=>v==='output_unknown'?tr('send result','发送结果'):tr('paper check','查纸结果'));
+  set('pending','A · '+verdict+' / '+(queue.length?'Pending: '+queue.join(' → '):'All receipts synced.'),
+                'A · '+verdict+' / '+(queue.length?'待同步 '+queue.join(' → '):'回执已全部同步。'));
+  const firstX=traces[policy][choice][0].x_calls;
+  set('other',firstX?'X synced in round 1. Its sheet still needs a human check.':
+    caught?'X waited until round 2 to sync. Its sheet is still unchecked.':'The first conflict stopped this round before X got a turn.',
+    firstX?'X 第 1 轮就同步了发送记录。纸面仍需人工确认。':
+    caught?'X 到第 2 轮才同步发送记录。纸面仍然待查。':'第一个工位的冲突中止了整轮，没轮到 X。');
+  const stages=tr(['Late reply','Reopen','Sync check','Send B'],['回执晚到','重开账本','同步查纸','发送 B']);
+  el('steps').setAttribute('aria-label',tr('Replay step','回放步骤'));
+  el('steps').querySelectorAll('button').forEach((button,i)=>{
+    const label=document.createElement('span');
+    label.textContent=i===3?tr('NEXT','下一步'):tr('ROUND ','第 ')+(i+1)+tr('',' 轮');
+    button.replaceChildren(label,stages[i]);
+    button.setAttribute('aria-pressed',String(i===index));
+  });
+  set('note',[
+    'The mailbox accepted A’s send result. Your paper check changed the local record before the reply arrived. The old reply cannot clear either entry.',
+    'A’s SQLite ledger reopened. The simulated mailbox remembered the first call. Retrying that receipt leaves only the paper check pending.',
+    'A’s paper check reached the mailbox. B can start, but it still has zero sends. The next step sends B separately.',
+    'A was sent once. B was sent once after A’s two receipts cleared. B still needs its own paper check.'
+  ][index],[
+    '信箱已收下 A 的发送结果。回复到达前，你的查纸操作更新了本地记录。旧回复不能清掉这两条待办。',
+    '重开 A 的 SQLite 账本，模拟信箱仍记得首次调用。补交发送结果后，只剩查纸结论待同步。',
+    'A 的查纸结论已同步。B 可以开始，发送次数仍为 0。下一步才单独发送 B。',
+    'A 只发过 1 次。两条回执全部同步后，B 才发送 1 次。B 的纸面仍需单独检查。'
+  ][index]);
+  set('next',['Reopen the ledger →','Sync the paper check →','Send B →','Replay from round 1'][index],
+             ['重开账本 →','同步查纸结论 →','发送 B →','回到第 1 轮'][index]);
+  set('export','Save this trace · JSON','保存回放记录 · JSON');
+  set('limit','Offline replay of Python results. All letters and printers are simulated.','离线回放 Python 运行结果。信件和打印机均为模拟。');
+  if(location.protocol==='https:'){
+    el('feedback').hidden=false;
+    el('feedback').href='../feedback/?project=P09&task=race&lang='+tr('en','zh');
+    set('feedback','Feedback ↗','反馈 ↗');
+  }
+}
+for(const key of ['previous','isolated'])el(key).onclick=()=>{policy=key;draw()};
+for(const key of ['checked','confirmed'])el(key).onclick=()=>{choice=key;draw()};
+el('steps').querySelectorAll('button').forEach(b=>b.onclick=()=>{index=Number(b.dataset.step);draw()});
+el('language').onclick=()=>{zh=!zh;draw()};
+el('next').onclick=()=>{index=(index+1)%4;draw()};
+el('export').onclick=()=>{
+  const data={policy,decision:choice,through:index+1,steps:traces[policy][choice].slice(0,index+1)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='paper-'+policy+'-'+choice+'-'+(index+1)+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+draw();
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@ python3 -B -m paper_receipts.demo claim-timeout --json
 | Q04 | test_durability · four_crash_windows / checks.cold_restart | 四个窗口依次为 0、0、0、1。各重开两次发送增量为 0 |
 | Q05 | test_contract · interrupted_or_cancelled | 部分输出、取消、掉线都保留未知。暂不决定时 B 继续等待 |
 | Q06 | test_contract · lost_receipts、lost_first / test_durability · pending_ack | 两次丢回执响应，第三次成功。回执调用 3 次、发送 1 次。其他记录库可继续同步 |
-| Q07 | test_contract · human_authority、decision_while_sync | 拒绝越权和相反决定，旧版本不能擦掉新决定 |
+| Q07 | test_contract · human_authority、decision_while_sync，test_round，test_receipt_race | 拒绝越权和相反决定，旧版本不能擦掉新决定 |
 | Q08 | test_contract · reprint_requires | 取消、未同步、旧尝试号、错误前序号全部不新增发送 |
 | Q09 | test_contract · block_next、due_order / test_demo · two_letter | 等待查纸、回执未同步、手动暂停均不能下发下一张 |
 | Q10 | test_contract · backoff / test_durability · write_failure、missing、corrupt、damaged | 重试时间跨执行者保存，数据库故障停机，损坏数据不覆盖 |
